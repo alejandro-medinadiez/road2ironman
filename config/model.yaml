@@ -1,0 +1,16 @@
+model: qwen3.5:9b-q4_K_M
+host: http://localhost:11434
+
+options:
+  temperature: 0.5
+  num_ctx: 8192
+  top_p: 0.9
+
+history:
+  raw_turns: 20
+  summarize_threshold: 40
+
+goal:
+  event: "Ironman 70.3"
+  start_date: "2026-05-01"
+  race_date: "2026-07-30"
