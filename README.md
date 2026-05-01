@@ -48,6 +48,13 @@ Inside `chat`, switch coaching modes by typing one of:
 - `data/history.jsonl` — every chat turn, append-only.
 - `data/memory.json` — long-term facts the coach has chosen to remember.
 
+## How it works
+
+- The coach persona (`prompts/system.md`) is augmented every turn with a live snapshot of `data/profile.json`, the last 7 days of workouts, today's date, and a "Day X of 90" counter.
+- Slash commands like `/assess` swap in a mode prompt from `prompts/modes/<mode>.md` for the next turn only.
+- The model uses native Ollama tool calling against 9 tools defined in `trainer/tools.py`: `get_profile`, `update_profile`, `get_plan`, `save_plan`, `log_workout`, `get_workout`, `list_workouts`, `remember`, `recall`.
+- Every chat turn (user, assistant, tool call, tool result) is appended to `data/history.jsonl`. After ~40 raw turns, the runtime asks the model itself to summarize older history into bullets so context stays bounded.
+
 ## Versioning your training
 
 Your training history lives in `data/`. It's tracked in git on purpose.
