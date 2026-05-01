@@ -1,0 +1,31 @@
+{
+  "name": "",
+  "age": null,
+  "sex": "",
+  "height_cm": null,
+  "weight_kg": null,
+  "body_fat_pct": null,
+  "training_history": "",
+  "current_activity": "",
+  "injuries": [],
+  "equipment": {
+    "swim": [],
+    "bike": [],
+    "run": [],
+    "strength": []
+  },
+  "baselines": {
+    "swim_400m_seconds": null,
+    "bike_ftp_watts": null,
+    "run_5k_seconds": null
+  },
+  "schedule": {
+    "days_per_week": null,
+    "session_minutes": null
+  },
+  "goals": {
+    "event": "Ironman 70.3",
+    "race_date": null,
+    "primary_goal": "finish"
+  }
+}
