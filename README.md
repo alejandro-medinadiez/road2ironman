@@ -6,29 +6,28 @@ Powered by Ollama + `qwen3.5:9b-q4_K_M`.
 ## Quick start
 
 ```bash
-# 1. dependencies
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+# 1. dependencies (managed by uv)
+uv sync
 
 # 2. make sure ollama is running and the model is pulled
 ollama serve &        # in another terminal
 ollama pull qwen3.5:9b-q4_K_M
 
 # 3. scaffold the data folder (profile, plan, memory, history)
-python -m trainer init
+uv run trainer init
 
 # 4. fill in data/profile.json with your real stats, then start coaching
-python -m trainer chat
+uv run trainer chat
 ```
 
 ## CLI
 
 | Command | What it does |
 | --- | --- |
-| `python -m trainer init` | Scaffolds `data/` (idempotent). |
-| `python -m trainer chat` | Interactive REPL with the coach. |
-| `python -m trainer log --date today --type run --duration 45 --rpe 7 --notes "..."` | One-shot workout entry without opening chat. |
-| `python -m trainer summary --days 7` | Prints recent training digest (no model call). |
+| `uv run trainer init` | Scaffolds `data/` (idempotent). |
+| `uv run trainer chat` | Interactive REPL with the coach. |
+| `uv run trainer log --date today --type run --duration 45 --rpe 7 --notes "..."` | One-shot workout entry without opening chat. |
+| `uv run trainer summary --days 7` | Prints recent training digest (no model call). |
 
 ### In-chat mode commands
 
